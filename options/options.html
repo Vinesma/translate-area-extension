@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>translate-area options</title>
+  <link rel="stylesheet" type="text/css" href="options.css">
+</head>
+<body>
+  <h1>translate-area options</h1>
+
+  <section>
+    <label for="llamaBase">llama-server base URL</label>
+    <input type="text" id="llamaBase" placeholder="http://127.0.0.1:8080">
+    <button id="testButton" class="secondary-button">Test connection</button>
+    <p id="testResult" class="result"></p>
+  </section>
+
+  <section>
+    <label for="apiKey">API key (optional)</label>
+    <input type="text" id="apiKey" placeholder="sent as a header on each request">
+    <label for="apiHeader">API key header</label>
+    <input type="text" id="apiHeader" placeholder="x-api-key">
+    <p class="hint">e.g. your server's header name for the api key.</p>
+  </section>
+
+  <section>
+    <label for="model">Model</label>
+    <div class="row">
+      <input type="text" id="model" placeholder="model name from /v1/models">
+      <button id="refreshModels" class="secondary-button">Refresh</button>
+    </div>
+    <select id="modelSelect"><option value="">—</option></select>
+  </section>
+
+  <section>
+    <label for="systemPrompt">System prompt</label>
+    <textarea id="systemPrompt" rows="6"></textarea>
+  </section>
+
+  <section>
+    <label for="temperature">Temperature</label>
+    <input type="number" id="temperature" step="0.1" min="0" max="2">
+  </section>
+
+  <section>
+    <label for="modelLoadDelay">Model load delay (ms)</label>
+    <input type="number" id="modelLoadDelay" min="0" step="100">
+    <p class="hint">Extra wait after loading the model before sending the translation request. Increase if you see 503/500 errors while the model is still warming up.</p>
+  </section>
+
+  <section>
+    <label for="chunkSize">Chunk size (chars)</label>
+    <input type="number" id="chunkSize">
+  </section>
+
+  <section>
+    <label for="maxChars">Extraction cap (chars)</label>
+    <input type="number" id="maxChars">
+  </section>
+
+  <section>
+    <label for="outputMode">Output</label>
+    <select id="outputMode">
+      <option value="sidePanel">Side panel</option>
+      <option value="tab">New tab</option>
+    </select>
+  </section>
+
+  <section>
+    <label for="debug"><input type="checkbox" id="debug"> Debug logging</label>
+    <p class="hint">Log streaming details to the browser console and side panel. Turn off once translation works to avoid slowing it down.</p>
+  </section>
+
+  <section>
+    <label>Translation cache</label>
+    <p class="hint">Cached translations are stored locally in IndexedDB, keyed by page URL + selected text. Clearing removes translations but keeps your settings.</p>
+    <button id="clearCache" class="secondary-button">Clear cache</button>
+    <p id="cacheStatus" class="status"></p>
+  </section>
+
+  <button id="saveButton" class="primary-button">Save</button>
+  <p id="saveStatus" class="status"></p>
+  <p class="footer">This extension sends selected page text only to your local llama-server.</p>
+
+  <script src="options.js"></script>
+</body>
+</html>

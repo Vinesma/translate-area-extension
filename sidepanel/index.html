@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>translate-area output</title>
+  <link rel="stylesheet" type="text/css" href="sidepanel.css">
+</head>
+<body>
+  <header id="header">
+    <h2 id="docTitle">translate-area</h2>
+    <p id="docMeta" class="meta"></p>
+  </header>
+
+  <div id="cachedBanner" class="banner hidden"></div>
+  <div id="errorBanner" class="banner error hidden"></div>
+
+  <main id="output" class="output">
+    <p class="hint">Select an area of the page to translate.</p>
+  </main>
+
+  <footer id="controls">
+    <button id="stopButton" class="secondary-button">Stop</button>
+    <button id="refreshButton" class="secondary-button">Refresh</button>
+    <button id="copyButton" class="secondary-button">Copy</button>
+    <button id="openTabButton" class="secondary-button">Open in new tab</button>
+  </footer>
+
+  <details id="debug" open>
+    <summary>Debug logs</summary>
+    <pre id="debugLogs"></pre>
+  </details>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

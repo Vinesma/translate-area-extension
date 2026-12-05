@@ -1,0 +1,67 @@
+{
+  "manifest_version": 3,
+  "name": "translate-area",
+  "version": "0.1.0",
+  "description": "Translate any area of a web page using a local llama-server.",
+
+  "permissions": [
+    "storage",
+    "tabs",
+    "contextMenus"
+  ],
+
+  "host_permissions": ["<all_urls>"],
+
+  "content_scripts": [
+    {
+      "js": ["content/select.js"],
+      "matches": ["<all_urls>"],
+      "world": "ISOLATED",
+      "run_at": "document_idle"
+    }
+  ],
+
+  "background": {
+    "scripts": ["lib/store.js", "background.js"],
+    "type": "module"
+  },
+
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "images/icon16.png",
+      "64": "images/icon64.png",
+      "128": "images/icon128.png"
+    }
+  },
+
+  "sidebar_action": {
+    "default_panel": "sidepanel/index.html",
+    "default_title": "Translate Area"
+  },
+
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+
+  "commands": {
+    "translate-area": {
+      "suggested_key": { "default": "Ctrl+Alt+T" },
+      "description": "Translate area (select an area of the page)"
+    }
+  },
+
+  "icons": {
+    "16": "images/icon16.png",
+    "64": "images/icon64.png",
+    "128": "images/icon128.png"
+  },
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "translate-area@local",
+      "strict_min_version": "128.0"
+    }
+  }
+}
