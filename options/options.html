@@ -3,6 +3,9 @@
 <head>
   <meta charset="utf-8">
   <title>translate-area options</title>
+  <!-- boot.js must stay first and blocking: it sets data-theme before paint. -->
+  <script src="../theme/boot.js"></script>
+  <link rel="stylesheet" type="text/css" href="../theme/theme.css">
   <link rel="stylesheet" type="text/css" href="options.css">
 </head>
 <body>
@@ -64,6 +67,16 @@
       <option value="sidePanel">Side panel</option>
       <option value="tab">New tab</option>
     </select>
+  </section>
+
+  <section>
+    <label for="theme">Appearance</label>
+    <select id="theme">
+      <option value="auto">Auto (match your OS)</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+    <p class="hint">Auto follows the OS light/dark setting. Light and Dark force this palette regardless of the OS.</p>
   </section>
 
   <section>

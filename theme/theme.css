@@ -1,0 +1,82 @@
+/* translate-area — shared color palette.
+
+   The palette lives here and only here. Component styles stay in
+   sidepanel/sidepanel.css, popup/popup.css and options/options.css and refer to
+   these variables.
+
+   Two palettes, resolved in JS: theme/boot.js sets <html data-theme="light|dark">
+   before first paint, which is how the "auto" setting becomes a concrete mode.
+   There is deliberately no @media (prefers-color-scheme: dark) block here — a
+   second copy of the dark palette would drift the first time a variable is added.
+
+   The light palette is the :root default, so if boot.js ever fails to run the
+   page stays light rather than going unstyled. */
+
+:root {
+  /* Tells Firefox to paint native widgets — <select> popups, number-input
+     spinners, the text caret, scrollbars — with the matching scheme. Without it
+     dark mode leaves light form controls on a dark page. */
+  color-scheme: light;
+
+  --bg: #ffffff;              /* page background */
+  --bg-panel: #f0f0f0;        /* inputs, buttons, raised surfaces */
+  --fg: #111111;              /* primary text */
+  --fg-muted: #555555;        /* hints, meta, secondary labels */
+  --border: #cccccc;          /* dividers and input borders */
+
+  --accent: #0060df;          /* link / accent *text* — see dark note below */
+  --accent-hover: #003eaa;
+  --accent-fg: #ffffff;       /* text on an accent fill */
+  --primary-bg: #0060df;      /* primary button fill */
+  --primary-bg-hover: #003eaa;
+
+  --btn-bg: #f0f0f0;
+  --btn-bg-hover: #e4e4e4;
+  --btn-fg: #111111;
+  --btn-border: #cccccc;
+
+  --info-bg: #eef4ff;         /* cached / neutral banner */
+  --info-border: #dbe6ff;
+  --info-fg: #111111;
+
+  --error-bg: #fff0f0;        /* error / stopped banner */
+  --error-border: #ffdfe0;
+  --error-fg: #aa0000;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #1c1b22;
+  --bg-panel: #2b2a33;
+  --fg: #fbfbfe;
+  --fg-muted: #b1b1c1;
+  /* Faint dividers on purpose: the light palette's #cccccc is 1.6:1 against
+     white, so this keeps both palettes equally restrained. Both are below the
+     3:1 non-text contrast threshold — raise the two together if input borders
+     turn out to disappear. */
+  --border: #52525e;
+
+  /* #0060df as link text on --bg is about 3:1, which fails the WCAG AA 4.5:1
+     threshold for normal text; the lightened accent is about 7:1. The button
+     fill stays blue because white text on it passes — which is why the fill and
+     the text accent are separate variables rather than one --accent reused. */
+  --accent: #78a9ff;
+  --accent-hover: #a8c8ff;
+  --accent-fg: #ffffff;
+  --primary-bg: #0b57c2;
+  --primary-bg-hover: #1c66d6;  /* hover lightens in dark; darkens in light */
+
+  --btn-bg: #2b2a33;
+  --btn-bg-hover: #3a3944;
+  --btn-fg: #fbfbfe;
+  --btn-border: #52525e;
+
+  --info-bg: #1b2a4a;
+  --info-border: #2f4a7a;
+  --info-fg: #fbfbfe;
+
+  --error-bg: #3d1f24;
+  --error-border: #7a3038;
+  --error-fg: #ff9ba1;
+}

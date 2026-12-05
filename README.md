@@ -9,7 +9,7 @@ while the original page — including its images/video — stays visible in the 
 - **Translate area** — toolbar button, `Alt+T`, or right-click "Translate area".
   Hover highlights a candidate block; click to capture and translate it.
 - **Options** — base URL, model, system prompt, temperature, chunk size,
-  extraction cap, output surface.
+  extraction cap, output surface, theme (auto / light / dark).
 - **Output** — shared `sidepanel/index.html` shown in the Firefox side panel
   (default) or a new tab.
 
@@ -27,6 +27,8 @@ options/            settings page (storage.local)
 content/select.js   ISOLATED world: hover-highlight, capture, extraction
 lib/llama.js        streaming SSE client
 lib/store.js        settings + cache
+theme/theme.css     shared light/dark palette (CSS variables)
+theme/boot.js       sets data-theme before first paint (no white flash)
 ```
 
 ## Install (temporary add-on)

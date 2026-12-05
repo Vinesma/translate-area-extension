@@ -2,7 +2,7 @@
 
 const keys = [
   "llamaBase", "model", "systemPrompt", "temperature", "modelLoadDelay",
-  "chunkSize", "maxChars", "outputMode", "apiKey", "apiHeader"
+  "chunkSize", "maxChars", "outputMode", "apiKey", "apiHeader", "theme"
 ];
 
 const els = {};
@@ -28,6 +28,21 @@ async function load() {
   els.apiKey.value = settings.apiKey || "";
   els.apiHeader.value = settings.apiHeader || "x-api-key";
   els.debug.checked = settings.debug !== false;
+  els.theme.value = settings.theme === "light" || settings.theme === "dark" ? settings.theme : "auto";
+  // Also re-seeds the localStorage copy, which repairs the boot cache after a
+  // temporary add-on is reloaded under a fresh UUID (and drops localStorage).
+  applyTheme();
+}
+
+// Mirror the select into localStorage — the synchronous cache theme/boot.js reads
+// before first paint — and repaint this document so the choice is visible where
+// it was made. storage.local, written by save(), stays the source of truth.
+function applyTheme() {
+  const mode = els.theme.value === "light" || els.theme.value === "dark" ? els.theme.value : "auto";
+  try {
+    localStorage.setItem(TA_THEME_STORAGE_KEY, mode);
+  } catch { /* no localStorage: boot.js falls back to "auto" */ }
+  taApplyTheme(mode);   // from theme/boot.js
 }
 
 async function save() {
@@ -110,6 +125,10 @@ els.refreshModels.addEventListener("click", refreshModels);
 document.getElementById("saveButton")?.addEventListener("click", save);
 els.outputMode.addEventListener("change", save);
 els.debug.addEventListener("change", save);
+els.theme.addEventListener("change", async () => {
+  await save();
+  applyTheme();
+});
 els.modelSelect.addEventListener("change", () => {
   els.model.value = els.modelSelect.value;
   save();
