@@ -154,5 +154,12 @@ els.refresh.addEventListener("click", async () => {
   } catch (_) { /* page will receive done/error over the port */ }
 });
 
+// The side panel outlives an Options edit, so repaint when the theme setting
+// changes there instead of waiting for the next reload. The popup and the
+// new-tab view are short-lived and pick the value up in theme/boot.js.
+browser.storage.onChanged.addListener((changes, areaName) => {
+  if (areaName === "local" && changes.theme) taApplyTheme(changes.theme.newValue);
+});
+
 syncDebug();
 connectPort();

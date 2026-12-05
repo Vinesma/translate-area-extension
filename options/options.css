@@ -1,9 +1,16 @@
+/* Painted explicitly rather than left to the UA canvas, which only happens to
+   match the palette because theme.css sets color-scheme. */
+html,
+body {
+  background: var(--bg);
+}
+
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   max-width: 640px;
   margin: 0 auto;
   padding: 24px;
-  color: #111;
+  color: var(--fg);
 }
 
 h1 {
@@ -21,14 +28,18 @@ label {
   font-size: 14px;
 }
 
+/* background and color are explicit, not the UA default: that is what keeps the
+   fields readable in dark mode. */
 input[type="text"], input[type="number"], textarea, select {
   width: 100%;
   box-sizing: border-box;
   padding: 8px;
-  border: 1px solid #ccc;
+  border: 1px solid var(--border);
   border-radius: 4px;
   font-size: 14px;
   font-family: inherit;
+  background: var(--bg-panel);
+  color: var(--fg);
 }
 
 textarea {
@@ -45,8 +56,8 @@ textarea {
 }
 
 button.primary-button {
-  background-color: #0060df;
-  color: #fff;
+  background-color: var(--primary-bg);
+  color: var(--accent-fg);
   border: none;
   border-radius: 5px;
   padding: 10px 16px;
@@ -55,13 +66,13 @@ button.primary-button {
 }
 
 button.primary-button:hover {
-  background-color: #003eaa;
+  background-color: var(--primary-bg-hover);
 }
 
 button.secondary-button {
-  background-color: #f0f0f0;
-  color: #111;
-  border: 1px solid #ccc;
+  background-color: var(--btn-bg);
+  color: var(--btn-fg);
+  border: 1px solid var(--btn-border);
   border-radius: 5px;
   padding: 8px 12px;
   cursor: pointer;
@@ -69,7 +80,7 @@ button.secondary-button {
 }
 
 button.secondary-button:hover {
-  background-color: #e4e4e4;
+  background-color: var(--btn-bg-hover);
 }
 
 .result, .status {
@@ -78,16 +89,16 @@ button.secondary-button:hover {
 }
 
 .result {
-  color: #0060df;
+  color: var(--accent);
 }
 
 .footer {
   font-size: 12px;
-  color: #666;
+  color: var(--fg-muted);
 }
 
 .hint {
   font-size: 12px;
-  color: #666;
+  color: var(--fg-muted);
   margin: 6px 0 0;
 }

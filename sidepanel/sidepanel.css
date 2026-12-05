@@ -1,20 +1,16 @@
-:root {
-  color-scheme: light dark;
-}
-
 body {
   margin: 0;
   display: flex;
   flex-direction: column;
   height: 100vh;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: var(--bg, #fff);
-  color: var(--fg, #000);
+  background: var(--bg);
+  color: var(--fg);
 }
 
 header {
   padding: 12px 16px;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid var(--border);
 }
 
 header h2 {
@@ -25,7 +21,7 @@ header h2 {
 header .meta {
   margin: 4px 0 0;
   font-size: 11px;
-  color: #666;
+  color: var(--fg-muted);
   word-break: break-all;
 }
 
@@ -33,14 +29,15 @@ header .meta {
   margin: 0;
   padding: 8px 16px;
   font-size: 12px;
-  background: #eef4ff;
-  border-bottom: 1px solid #dbe6ff;
+  background: var(--info-bg);
+  border-bottom: 1px solid var(--info-border);
+  color: var(--info-fg);
 }
 
 .banner.error {
-  background: #fff0f0;
-  border-bottom: 1px solid #ffdfe0;
-  color: #a00;
+  background: var(--error-bg);
+  border-bottom: 1px solid var(--error-border);
+  color: var(--error-fg);
 }
 
 .hidden {
@@ -56,7 +53,7 @@ header .meta {
 }
 
 .hint {
-  color: #888;
+  color: var(--fg-muted);
   font-size: 13px;
 }
 
@@ -64,14 +61,14 @@ footer {
   display: flex;
   gap: 8px;
   padding: 12px 16px;
-  border-top: 1px solid #ddd;
+  border-top: 1px solid var(--border);
 }
 
 footer button {
   flex: 1;
-  border: 1px solid #ccc;
-  background: #f0f0f0;
-  color: #111;
+  border: 1px solid var(--btn-border);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
   border-radius: 5px;
   padding: 8px;
   cursor: pointer;
@@ -79,5 +76,33 @@ footer button {
 }
 
 footer button:hover {
-  background: #e4e4e4;
+  background: var(--btn-bg-hover);
+}
+
+/* The debug block had no styles at all: no surface, no border, no monospace and
+   no height limit, so a long log stream pushed the footer around. Purely
+   presentational — the on/off behavior stays with syncDebug(). */
+#debug {
+  border-top: 1px solid var(--border);
+  padding: 6px 16px;
+}
+
+#debug summary {
+  color: var(--fg-muted);
+  cursor: pointer;
+  font-size: 12px;
+}
+
+#debugLogs {
+  margin: 6px 0 0;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 6px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  max-height: 30vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
 }
